@@ -19,7 +19,7 @@ export const ACHIEVEMENTS = [
 {id:'jury',secret:true,name:'Jugé par les siens',desc:'Recevoir un Shiny décerné par la bande.',test:(r)=>Object.values(r.band||{}).some(b=>b&&b.name)},
 {id:'liar',secret:true,name:'Le Menteur',desc:'Affirmer au moins deux réponses trop saintes pour être vraies.',test:(r)=>(r.lies||0)>=2},
 {id:'ascete',secret:true,name:"L'Anti-Pécheur",desc:'Obtenir un rang négatif : zéro absolu dans un péché.',test:(r)=>vals(r).some(x=>x.kind==='neg')},
-{id:'infini',secret:true,name:"L'Infini",desc:'Atteindre un score infini.',test:(r)=>vals(r).some(x=>x.kind==='inf'||x.kind==='infshiny')||vals(r).filter(x=>['shiny','prism','infshiny'].includes(x.kind)).length+Object.values(r.band||{}).filter(b=>b&&b.name).length>=5},
+{id:'infini',secret:true,name:"L'Infini",desc:'Atteindre un score infini.',test:(r)=>vals(r).some(x=>x.kind==='inf'||x.kind==='infshiny')||vals(r).filter(x=>['shiny','prism','infshiny'].includes(x.kind)).length+Object.values(r.band||{}).filter(b=>b&&b.name).length>=4},
 {id:'marathon',secret:true,name:'Le Marathonien',desc:'Finir un test complet.',test:(r)=>r.duration==='full'},
 {id:'bavard',secret:true,name:'Le Confessé',desc:'Répondre à trois questions libres dans un test.',test:(r)=>(r.opens||[]).length>=3},
 {id:'social',secret:true,name:'La Bande Maudite',desc:'Finir une partie à quatre joueurs ou plus.',test:(r)=>r.mode==='party'&&(r.partySize||0)>=4}

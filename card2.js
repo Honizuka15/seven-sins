@@ -62,8 +62,8 @@ export function compute(card) {
   const over = E.filter(e => e.kind === 'exc').length;
   const pcts = E.filter(e => e.kind === 'num').map(e => e.pct);
   let rar = 'Common';
-  // Au-dessus de 4 Shiny, la carte entière devient Infinie
-  const infinite = E.some(e => e.kind === 'infshiny') || trueShiny >= 5;
+  // Dès 4 Shiny, la carte entière devient Infinie
+  const infinite = E.some(e => e.kind === 'infshiny') || trueShiny >= 4;
   if (infinite) rar = 'Infinite';
   else if (E.some(e => e.kind === 'prism')) rar = 'Prisme';
   else if (shiny) rar = 'Shiny';
@@ -73,7 +73,7 @@ export function compute(card) {
   else if (pcts.some(v => v >= 71)) rar = 'Rare';
   else if (pcts.some(v => v >= 41)) rar = 'Uncommon';
   const fl = CARD_FLAVOR[SINS[dom].k];
-  let title = trueShiny >= 5 ? 'THE INFINITE SIN' : trueShiny >= 3 ? `THE ${FOLD[Math.min(trueShiny, 7)]} ANOMALY` : fl.title;
+  let title = trueShiny >= 4 ? 'THE INFINITE SIN' : trueShiny >= 3 ? `THE ${FOLD[Math.min(trueShiny, 7)]} ANOMALY` : fl.title;
   if (!shiny && !over && E.every(e => e.pct <= 15)) title = 'THE SUSPICIOUS SAINT';
   const pill = shiny ? `SHINY ×${shiny}` + (rar === 'Prisme' ? ' · PRISME' : rar === 'Infinite' ? ' · ∞' : '') : rar.toUpperCase();
   // Lucidité : le test contre la bande

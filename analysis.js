@@ -82,7 +82,7 @@ export function buildProfile(result, questions, answers, name) {
   const exc = sorted.filter(x => isExceptional(x.r));
   const shin = exc.filter(x => ['shiny', 'prism', 'infshiny', 'inf'].includes(x.r.kind));
   const pts = exc.filter(x => x.r.kind === 'exc');
-  if (shin.length >= 5) P.push(`${shin.length} Shiny sur 7 : au-dessus de quatre, le tribunal arrête de compter. Ta carte passe Infinie.`);
+  if (shin.length >= 4) P.push(`${shin.length} Shiny sur 7 : à partir de quatre, le tribunal arrête de compter. Ta carte passe Infinie.`);
   if (shin.length) P.push(`Shiny débloqué${shin.length > 1 ? 's' : ''} : ${shin.map(x => `${x.r.rank} en ${SIN[x.k].n.toLowerCase()}${x.r.kind === 'prism' ? ' (Prisme)' : x.r.kind === 'infshiny' ? ' (Infini)' : ''}`).join(', ')}. Des réponses extrêmes sur plusieurs aspects différents, zéro contradiction, et au moins une folie assumée : le tribunal ne mesure plus, il archive.`);
   if (pts.length) P.push(`Hors échelle : ${pts.map(x => `${SIN[x.k].n.toLowerCase()} à ${x.r.display}/100`).join(', ')}. Beaucoup de réponses fortes, mais pas assez variées ou pas assez constantes pour le Shiny. Pas encore.`);
   // 6. Type de personnalité
