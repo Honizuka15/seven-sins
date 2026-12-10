@@ -31,6 +31,8 @@ export function profileTitle(result) {
   const d = sorted.find(x => x.r.kind !== 'glitch') || sorted[0];
   let noun;
   if (d.r.kind === 'inf' || d.r.kind === 'infshiny') noun = 'LA FIN DES TEMPS';
+  else if (d.r.kind === 'prism') noun = 'LE PRISME';
+  else if (d.r.kind === 'shiny') noun = 'LA RELIQUE';
   else if (d.r.kind === 'exc') noun = "L'ANOMALIE";
   else if (d.r.kind === 'neg') noun = "L'ÂME SUSPECTE";
   else noun = PROFILE_NOUNS[levelIndex(d.r.display)];
@@ -78,7 +80,11 @@ export function buildProfile(result, questions, answers, name) {
   }
   // 5. Rangs exceptionnels
   const exc = sorted.filter(x => isExceptional(x.r));
-  if (exc.length) P.push(`Rang${exc.length > 1 ? 's' : ''} hors échelle débloqué${exc.length > 1 ? 's' : ''} : ${exc.map(x => `${x.r.rank} (${SIN[x.k].n})`).join(', ')}. Plusieurs réponses extrêmes, cohérentes entre elles, répétées : le barème a rendu les armes.`);
+  const shin = exc.filter(x => ['shiny', 'prism', 'infshiny', 'inf'].includes(x.r.kind));
+  const pts = exc.filter(x => x.r.kind === 'exc');
+  if (shin.length >= 5) P.push(`${shin.length} Shiny sur 7 : au-dessus de quatre, le tribunal arrête de compter. Ta carte passe Infinie.`);
+  if (shin.length) P.push(`Shiny débloqué${shin.length > 1 ? 's' : ''} : ${shin.map(x => `${x.r.rank} en ${SIN[x.k].n.toLowerCase()}${x.r.kind === 'prism' ? ' (Prisme)' : x.r.kind === 'infshiny' ? ' (Infini)' : ''}`).join(', ')}. Des réponses extrêmes sur plusieurs aspects différents, zéro contradiction, et au moins une folie assumée : le tribunal ne mesure plus, il archive.`);
+  if (pts.length) P.push(`Hors échelle : ${pts.map(x => `${SIN[x.k].n.toLowerCase()} à ${x.r.display}/100`).join(', ')}. Beaucoup de réponses fortes, mais pas assez variées ou pas assez constantes pour le Shiny. Pas encore.`);
   // 6. Type de personnalité
   const avg = sorted.reduce((s, x) => s + Math.min(100, Number.isFinite(x.r.display) ? x.r.display : (x.r.kind === 'glitch' ? 50 : 100)), 0) / sorted.length;
   const close = sec && Number.isFinite(dom.r.display) && Number.isFinite(sec.r.display) && Math.abs(dom.r.display - sec.r.display) <= 8;
