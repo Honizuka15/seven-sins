@@ -31,6 +31,7 @@ jobs:
           mv_if questions.js src/data/questions.js; mv_if questions_extra.js src/data/questions_extra.js; mv_if sins.js src/data/sins.js
           mv_if scoring.js src/engine/scoring.js; mv_if analysis.js src/engine/analysis.js; mv_if achievements.js src/engine/achievements.js
           mv_if cards.js src/ui/cards.js; mv_if radar.js src/ui/radar.js
+          mv_if card2.js src/ui/card2.js; mv_if who.js src/data/who.js; mv_if shinynames.js src/data/shinynames.js
           mv_if sw.js public/sw.js; mv_if manifest.webmanifest public/manifest.webmanifest
           mv_if icon-192.png public/icon-192.png; mv_if icon-512.png public/icon-512.png
           mv_if icon-maskable-512.png public/icon-maskable-512.png; mv_if apple-touch-icon.png public/apple-touch-icon.png
@@ -95,6 +96,7 @@ jobs:
           mv_if questions.js src/data/questions.js; mv_if questions_extra.js src/data/questions_extra.js; mv_if sins.js src/data/sins.js
           mv_if scoring.js src/engine/scoring.js; mv_if analysis.js src/engine/analysis.js; mv_if achievements.js src/engine/achievements.js
           mv_if cards.js src/ui/cards.js; mv_if radar.js src/ui/radar.js
+          mv_if card2.js src/ui/card2.js; mv_if who.js src/data/who.js; mv_if shinynames.js src/data/shinynames.js
           mv_if sw.js public/sw.js; mv_if manifest.webmanifest public/manifest.webmanifest
           mv_if icon-192.png public/icon-192.png; mv_if icon-512.png public/icon-512.png
           mv_if icon-maskable-512.png public/icon-maskable-512.png; mv_if apple-touch-icon.png public/apple-touch-icon.png
